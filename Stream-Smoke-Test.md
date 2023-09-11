@@ -32,13 +32,13 @@ Proton stream smoke test leverage Pytest as main test automation framework.
 ## 1. ci_runner.py
 The main entrance of smoke tests, it will scan all the folders specified in **_--test_folders_** for the test suite files (end with .json or .yaml or .yml such as 0000_smoke_case.json, ..., 0099_fixed_issues.json) in the stream folder and run tests based on the command parameters, main parameters are:
 - **--local**: specify if ci_runner runs the tests in local mode, ci_runner.py will assume proton env is ready and Timeplus edition of clickhouse python driver is installed therefore won't use docker-compose to create proton environments or install proton python client. If no **_--local_** specified ci_runner will use docker-compose to create several proton dockers and try to install the Timeplus edition of clickhouse python driver and distribute test suite running on proton containers evenly. 
-- --settings: nativelog or redp, specify which proton stream store settings will be tested. Proton has 2 types of stream store, one is to use own nativelog stream store and another is to use external kafka or redpanda as stream store. Under nativelog setting ci_runner will create nativelog stream store based proton container deployments and under redp setting ci_runner will create redpanda stream store based proton deployments. By specifying **_--settings=nativelog_** or **_--settings=redp_** or **_--settings=nativelog,redp_**, you could let ci_runner to proton container deployments for nativelog stream store setting or redpanda stream store setting or both and run all test suites on proton deployments in parallel.
-- --test_folders: specify which folders ci_runner.py should scan for test suite files
-- --debug: means open all the debug log, by default only info log is printed if no --debug specified when running ci_runner.py
-- --no_retry: 
-- --test_suites: specify which tests suites will be run, if no test_suties specified, ci_runner.py will run all the test suites 
-- id: specify ids of test cases to be run, usually the test_suites need to be specified with id together, otherwise ci_runner.py will try to run all test cases with the id in all test suites that's meaningless
-- --help: show this help message and exit.
+- **--settings**: nativelog or redp, specify which proton stream store settings will be tested. Proton has 2 types of stream store, one is to use own nativelog stream store and another is to use external kafka or redpanda as stream store. Under nativelog setting ci_runner will create nativelog stream store based proton container deployments and under redp setting ci_runner will create redpanda stream store based proton deployments. By specifying **_--settings=nativelog_** or **_--settings=redp_** or **_--settings=nativelog,redp_**, you could let ci_runner to proton container deployments for nativelog stream store setting or redpanda stream store setting or both and run all test suites on proton deployments in parallel.
+- **--test_folders**: specify which folders ci_runner.py should scan for test suite files
+- **--debug**: means open all the debug log, by default only info log is printed if no --debug specified when running ci_runner.py
+- **--no_retry**: 
+- **--test_suites**: specify which tests suites will be run, if no test_suties specified, ci_runner.py will run all the test suites 
+- **--id**: specify ids of test cases to be run, usually the test_suites need to be specified with id together, otherwise ci_runner.py will try to run all test cases with the id in all test suites that's meaningless
+- **--help**: show this help message and exit.
 ### how to start ci_runner.py
 Download [clickhouse-driver-0.2.4.tar.gz](https://s3.console.aws.amazon.com/s3/object/tp-internal?region=us-west-1&prefix=proton/proton-python-driver/clickhouse-driver-0.2.4.tar.gz) and run `pip install clickhouse-driver-0.2.4.tar.gz`.
 Enter the test/stream/test_stream_smoke folder：
