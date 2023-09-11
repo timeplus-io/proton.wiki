@@ -40,7 +40,7 @@ The main entrance of smoke tests, it will scan all the folders specified in **_-
 - **--id**: specify ids of test cases to be run, usually the test_suites need to be specified with id together, otherwise ci_runner.py will try to run all test cases with the id in all test suites that's meaningless
 - **--help**: show this help message and exit.
 
-how to start ci_runner.py
+**how to start ci_runner.py**
 Download [clickhouse-driver-0.2.4.tar.gz](https://s3.console.aws.amazon.com/s3/object/tp-internal?region=us-west-1&prefix=proton/proton-python-driver/clickhouse-driver-0.2.4.tar.gz) and run `pip install clickhouse-driver-0.2.4.tar.gz`.
 Enter the test/stream/test_stream_smoke folder：
 
