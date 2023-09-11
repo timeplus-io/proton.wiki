@@ -41,6 +41,7 @@ The main entrance of smoke tests, it will scan all the folders specified in **_-
 - **--help**: show this help message and exit.
 
 **how to start ci_runner.py**
+
 Download [clickhouse-driver-0.2.4.tar.gz](https://s3.console.aws.amazon.com/s3/object/tp-internal?region=us-west-1&prefix=proton/proton-python-driver/clickhouse-driver-0.2.4.tar.gz) and run `pip install clickhouse-driver-0.2.4.tar.gz`.
 Enter the test/stream/test_stream_smoke folder：
 
