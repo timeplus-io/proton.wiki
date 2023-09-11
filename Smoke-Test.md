@@ -30,7 +30,7 @@ proton
 
 **The main components includes:**
 ## 1. ci_runner.py
-The main entrance of smoke tests, it will scan all the test_suite files (0000_smoke_case.json, ..., 0099_fixed_issues.json) in the stream folder and run tests based on the command parameters, main parameters are:
+The main entrance of smoke tests, it will scan all the folders specified in **_--test_folders_** for the test_suite files (0000_smoke_case.json, ..., 0099_fixed_issues.json) in the stream folder and run tests based on the command parameters, main parameters are:
 - settings: nativelog or redp, that's for specify what proton environments will the tests run on, ci_runner.py will start one process per setting to run all the test suites, for example when settings=nativelog,redp, ci_runner.py will created 2 kinds of deployments to run all the test suites, one is for nativelog setting and another is for redp setting, if run ci_runner.py without settings specified, ci_runner.py will start a process to run test suites on nativelog setting
 - debug: means open all the debug log, by default only info log is printed if no --debug specified when running ci_runner.py
 - local: means run the tests in local mode in which ci_runner.py will not create proton environments, will not install proton python client and will not upload any reports to aws s3
