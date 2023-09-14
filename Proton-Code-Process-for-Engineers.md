@@ -146,6 +146,3 @@ For examples:
 ## Build
 
 Please at least use clang to build the code. It is highly recommended to use both clang and gcc to build the code to catch all possible issues. 
-
-## References
-[Proton Branch Strategies](https://docs.google.com/document/d/1tpWO-dmTlUw3YzGnotvnTTzVfaAy5R0mn4ohIpX-M4g/edit#)
