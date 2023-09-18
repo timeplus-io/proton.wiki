@@ -48,30 +48,9 @@ Enter the test/stream/test_stream_smoke folder：
 
 - start ci_runner in local mode： run `../python3 ci_runner.py --local --debug`, it will run all the test suites on the nativelog settings. Note that proton-server must be started locally before running ci_runner.py.
 
-#### some tips
-
-* Env docker compose up failure...
-  * run `docker login -u timeplus`
-
-* botocore.exceptions.NoCredentialsError: Unable to locate credentials...
-  * [Installing or updating the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
-  * [aws cli configuration](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html)
-
-* PermissionError: Permission denied: '/home/xx/xx/proton/tests/stream/proton-redp/datas/access'...
-  * enter test_stream_smoke/configs folder and run `./env_clean.sh`.
-
 ## 2. helpers
-The main libs proton smoke tests uses is rockets.py
+The main lib proton smoke tests uses is rockets.py
 
 ## 3. test_stream_smoke
 All the proton functional smoke tests.
-- configs: config.json contains all the test environment configuration information for the **settings** including rest_settings which is about URIs of rest endpoints, proton informations (proton_server, proton_server_native_port, proton_admin, proton_server_contain_name) needed by the test scripts. For example there is a json object of "redp" in configs.json, when settings=redp 
-
-# How to Log In to a Running EC2 Machine
-
-If you are using Proton CI, you can log in to the EC2 machine to check the progress of the program execution. Follow these steps to connect to your EC2 instance:
-
-1. In the `Start self-hosted EC2 runner` step of the GitHub Action, obtain the EC2 instance ID that is currently running.
-![截屏2023-03-28 14 05 45](https://user-images.githubusercontent.com/93511697/228143684-2a4dc938-4b66-4dc9-a4d0-1aa54357faf7.png)
-2. Query the AWS platform to find the corresponding EC2 instance ID and obtain the public IP address.
-3. Use the `perf_long.pem` key to log in to the remote machine.
+- configs: config.json contains all the test environment configuration information for the **settings** including rest_settings which is about URIs of rest endpoints, proton informations (proton_server, proton_server_native_port, proton_admin, proton_server_contain_name) needed by the test scripts. For example there is a json object of "redp" in configs.json, when settings=redp
