@@ -42,12 +42,11 @@ The main entrance of smoke tests, it will scan all the folders specified in **_-
 
 **how to start ci_runner.py**
 
-Download [clickhouse-driver-0.2.4.tar.gz](https://s3.console.aws.amazon.com/s3/object/tp-internal?region=us-west-1&prefix=proton/proton-python-driver/clickhouse-driver-0.2.4.tar.gz) and run `pip install clickhouse-driver-0.2.4.tar.gz`.
+Install python dependencies, get the requirements.txt from tests/stream/helpers and run pip -r requirements.txt 
+
 Enter the test/stream/test_stream_smoke folder：
 
-- local： run `../python3 ci_runner.py --local --debug`, it will run all the test suites on the nativelog settings. Note that proton-server must be started locally before running ci_runner.py.
-
-- not-locol: enter test_stream_smoke folder and run `python3 ../ci_runner.py --debug --settings=nativelog,redp`, note that need to login to docker_hub. It will run all the test suites on the nativelog and redp settings.
+- start ci_runner in local mode： run `../python3 ci_runner.py --local --debug`, it will run all the test suites on the nativelog settings. Note that proton-server must be started locally before running ci_runner.py.
 
 #### some tips
 
