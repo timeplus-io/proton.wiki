@@ -31,6 +31,7 @@ A **statement** consists of **client**, **query_type**, **depends_on**, **depend
 Stream smoke test framework keep checking the query id specified by **depends_on**, when the query id is found the statement is executed. While if query id could not be found even after retries stream smoke test framework will throw exception out.
 - **depends_on_stream**:
 Similar with **depends_on**, statement will be executed when the stream specified by **depends_on_stream** is found.
+- 
 
 ## Test Case Structure
 Content to be added
