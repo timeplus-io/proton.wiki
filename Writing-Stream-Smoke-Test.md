@@ -29,7 +29,7 @@ All the stream smoke test suite files are under proton/tests/stream/test_stream_
 ### Test Suite Config
 **test_suite_config** is for running setup statements or create streams when test suite starts, and it consists of **setup** contains **statements** and **table_schemas** that is a list of stream schema definition. You could write **inputs** to insert data (which is done by test framework via REST) into a stream table and **statements** to run SQL (which is done by test framework via proton python client on native protocol) in **setup**. And you could let smoke test framework to create streams via REST API by giving a **table_schemas** list in **test_suite_config**, of course you could use **setup statements** to create streams too.
 #### Statements
-A **statement** consists of **client**, **query_type**, **depends_on**, **depends_on_stream** and **Act Of Done**. **statements** is to let smoke framework to run SQL or REST or CMD on the proton under test, statement could be in **setup** and can be in each **test**, but when statement is in **setup** only **"client":"python"** is supported. 
+A **statements** is a lit of **statement**, and a **statement** consists of **client**, **query_type**, **terminate**, **query_end_timer**, **wait**, **depends_on**, **depends_on_stream** and **Act Of Done**. **statements** is to let smoke framework to run SQL or REST or CMD on the proton under test, statement could be in **setup** and can be in each **test**, but when statement is in **setup** only **"client":"python"** is supported. 
 - **client**:
 **client** specified which type of client will be used for the statement execution, **python** is for a python Proton client to run SQL, **rest** is for a REST api client and **exec** is for a command line client.
 - **query_type**:
@@ -45,7 +45,15 @@ Stream smoke test framework keep checking the query id specified by **depends_on
 - **depends_on_stream**:
 Similar with **depends_on**, statement will be executed when the stream specified by **depends_on_stream** is found.
 - **Act Of Done: see in the Act Of Done section
+- **query**:
+Specify a query to be executed for the statement.
 
+#### Inputs
+A **inputs** is a list of **input** and a input consists of **table_name**, **depends_on**, **wait**, **Act Of Done** and **data**.
+- **table_name**:
+Specify the stream table name the data to be input.
+- **data**:
+A list of data to be input, complies with the data filed format of a REST post. 
 ## Act of Done
 To make case writing more easily, some act of done are supported in ci smoke framework, the `act of done` means when a statement is done the act will be called
 ### exist, exist_wait in statements (smoke framework only scan statements for creating stream/view, won't scan this act in inputs)
