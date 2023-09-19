@@ -46,16 +46,6 @@ Stream smoke test framework keep checking the query id specified by **depends_on
 Similar with **depends_on**, statement will be executed when the stream specified by **depends_on_stream** is found.
 - **Act Of Done: see in the Act Of Done section
 
-## Test Case Structure
-Content to be added
-
-## Steps
-Content to be added
-
-## Expected Results
-Content to be added
-
-
 ## Act of Done
 To make case writing more easily, some act of done are supported in ci smoke framework, the `act of done` means when a statement is done the act will be called
 ### exist, exist_wait in statements (smoke framework only scan statements for creating stream/view, won't scan this act in inputs)
