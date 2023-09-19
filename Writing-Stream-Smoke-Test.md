@@ -1,3 +1,6 @@
+## How Stream Smoke Test Framework Run
+Stream smoke test framework scan all the test suite files under the path specified in **--test_folders** parameter of ci_runner.py and read all the test suites specified by **--test_suites** parameter of ci_runner.py and run all the test suites in multiple process parallelly. When test suite process starts, a **query executer** process is started too and test suite process will check **test_suite_config** and execute **setup** or **input** in the test_suite_config and then run each test case one by one in sequence. For each test case it will read **id**, **tags**, **name**, **description**, **steps** and **expected_results** and then execute the **steps**. There are 2 types of step, one is **statements** and another is **inputs**. Statements is for execute SQL, sending REST requests or run command lines. When a **statements** step starts, the test suite process will read and send each statement to the query executer one by one. And inputs is for input data into proton under test via REST, test suite process just execute **inputs** in sequence. It's worthy to be mentioned that the query executer will start a new process for a stream query and then execute the next statement, while the table query will be only executed after the previous one is done. After all the steps are completed, query results are sent back from query executer to test suite process and the test suite process will check the test results by comparing the query results with the expected results specified in test case.
+
 ## Test Suite And Structure
 All the stream smoke test suite files are under proton/tests/stream/test_stream_smoke, and test suite file could be end with .json in json format or in .yaml/.yml in yaml format (all the example or description are based on .json file). A test suite consists of **test_suite_name**, **tag**, **test_suite_config**, **tests_2_run**, **comments**, and **tests**, test suite file in json follows the convention below:
 ```
@@ -27,11 +30,15 @@ All the stream smoke test suite files are under proton/tests/stream/test_stream_
 **test_suite_config** is for running setup statements or create streams when test suite starts, and it consists of **setup** contains **statements** and **table_schemas** that is a list of stream schema definition. You could write **inputs** to insert data (which is done by test framework via REST) into a stream table and **statements** to run SQL (which is done by test framework via proton python client on native protocol) in **setup**. And you could let smoke test framework to create streams via REST API by giving a **table_schemas** list in **test_suite_config**, of course you could use **setup statements** to create streams too.
 #### Statements
 A **statement** consists of **client**, **query_type**, **depends_on**, **depends_on_stream** and **Act Of Done**. **statements** is to let smoke framework to run SQL or REST or CMD on the proton under test, statement could be in **setup** and can be in each **test**, but when statement is in **setup** only **"client":"python"** is supported. 
+- **client**:
+**client** specified which type of client will be used for the statement execution, **python** is for a python Proton client to run SQL, **rest** is for a REST api client and **exec** is for a command line client.
+- **query_type**:
+There are 2 **query_types**, one is **stream** and another is **table**. When the query_type is stream, stream smoke framework will start a new process to run the statement 
 - **depends_on**:
 Stream smoke test framework keep checking the query id specified by **depends_on**, when the query id is found the statement is executed. While if query id could not be found even after retries stream smoke test framework will throw exception out.
 - **depends_on_stream**:
 Similar with **depends_on**, statement will be executed when the stream specified by **depends_on_stream** is found.
-- 
+- **Act Of Done: see in the Act Of Done section
 
 ## Test Case Structure
 Content to be added
