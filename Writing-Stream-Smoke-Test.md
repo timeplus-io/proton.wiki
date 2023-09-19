@@ -1,5 +1,5 @@
 ## Test Suite And Structure
-All the stream smoke test suite files are under proton/tests/stream/test_stream_smoke, and test suite file could be end with .json in json format or in .yaml/.yml in yaml format (all the example or description are based on .json file). A test suite consists of **test_suite_name**, **tag**, **test_suite_config**, **tests_2_run**, **comments**, and **tests**, test suite file in json follows convention below:
+All the stream smoke test suite files are under proton/tests/stream/test_stream_smoke, and test suite file could be end with .json in json format or in .yaml/.yml in yaml format (all the example or description are based on .json file). A test suite consists of **test_suite_name**, **tag**, **test_suite_config**, **tests_2_run**, **comments**, and **tests**, test suite file in json follows the convention below:
 ```
 {
   "test_suite_name": "<test_suite_name>",
@@ -13,7 +13,7 @@ All the stream smoke test suite files are under proton/tests/stream/test_stream_
         {<statement>}
       ]
     },
-    "tests_2_run": {"ids_2_run": ["all"], "tags_2_run":[], "tags_2_skip":{"<setting>":["<tag>", "<tag>", ... "<tag>"],"<setting>": ["<tag>", "<tag>", ... "<tag>"]}}
+    "tests_2_run": {"ids_2_run": ["All"|"<test_id>", "test_id", ...], "tags_2_run":["<tag>", ], "tags_2_skip":{"<setting>":["<tag>", "<tag>", ... "<tag>"],"<setting>": ["<tag>", "<tag>", ... "<tag>"]}}
   },
   "comments": "Tests covering the stream query smoke cases.",
   "tests": [
