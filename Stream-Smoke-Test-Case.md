@@ -1,19 +1,19 @@
 ## Test Suite And Structure
-All the stream smoke test suite files are under proton/tests/stream/test_stream_smoke, and test suite file could be end with .json in json format or in .yaml/.yml in yaml format (all the example or description are based on .json file). A test suite in json follows convention below:
+All the stream smoke test suite files are under proton/tests/stream/test_stream_smoke, and test suite file could be end with .json in json format or in .yaml/.yml in yaml format (all the example or description are based on .json file). A test suite consists of **test_suite_name**, **tag**, **test_suite_config**, **tests_2_run**, **comments**, and **tests**, test suite file in json follows convention below:
 ```
 {
-  "test_suite_name": "stream_join_stream",
-  "tag":"smoke",
+  "test_suite_name": "<test_suite_name>",
+  "tag":"<tag>",
   "test_suite_config":{
     "setup": {
       "statements": [
-        {"client":"python", "query_type": "table","wait":1, "query":"drop stream if exists test10_left_stream"},
-        {"client":"python", "query_type": "table","wait":1, "query":"drop stream if exists test10_right_stream"},
-        {"client":"python", "query_type": "table", "wait":4, "exist":"test10_left_stream", "exist_wait":2, "query":"create stream if not exists test10_left_stream (i int, s string, ts datetime)"},
-        {"client":"python", "query_type": "table", "wait":4, "exist":"test10_right_stream", "exist_wait":2, "query":"create stream if not exists test10_right_stream (ii int, ss string, tts datetime)"}
+        {<statement>},
+        {<statement},
+        ...
+        {<statement>}
       ]
     },
-    "tests_2_run": {"ids_2_run": ["all"], "tags_2_run":[], "tags_2_skip":{"default":["todo", "to_support", "change", "bug", "sample"],"cluster": ["cluster_table_bug"]}}
+    "tests_2_run": {"ids_2_run": ["all"], "tags_2_run":[], "tags_2_skip":{"<setting>":["<tag>", "<tag>", ... "<tag>"],"<setting>": ["<tag>", "<tag>", ... "<tag>"]}}
   },
   "comments": "Tests covering the stream query smoke cases.",
   "tests": [
@@ -23,6 +23,8 @@ All the stream smoke test suite files are under proton/tests/stream/test_stream_
     {...}]
 
 ``` 
+### Test Suite Config
+Test suite config is for running setup statements when test suite starts
 
 ## Test Case Structure
 Content to be added
