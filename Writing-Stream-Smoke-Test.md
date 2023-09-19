@@ -27,9 +27,9 @@ All the stream smoke test suite files are under proton/tests/stream/test_stream_
 **test_suite_config** is for running setup statements or create streams when test suite starts, and it consists of **setup** contains **statements** and **table_schemas** that is a list of stream schema definition. You could write **inputs** to insert data (which is done by test framework via REST) into a stream table and **statements** to run SQL (which is done by test framework via proton python client on native protocol) in **setup**. And you could let smoke test framework to create streams via REST API by giving a **table_schemas** list in **test_suite_config**, of course you could use **setup statements** to create streams too.
 #### Statements
 A **statement** consists of **client**, **query_type**, **depends_on**, **depends_on_stream** and **Act Of Done**. **statements** is to let smoke framework to run SQL or REST or CMD on the proton under test, statement could be in **setup** and can be in each **test**, but when statement is in **setup** only **"client":"python"** is supported. 
-**depends_on**
+- **depends_on**
 Stream smoke test framework keep checking the query id specified by **depends_on**, when the query id is found the statement is executed. While if query id could not be found even after retries stream smoke test framework will throw exception out.
-**depends_on_stream**
+- **depends_on_stream**
 Similar with **depends_on**, statement will be executed when the stream specified by **depends_on_stream** is found.
 
 ## Test Case Structure
