@@ -1,0 +1,11 @@
+Please follow these steps to install single binary Proton on your bare metal.
+
+1. Pick Proton version (latest version is recommended) and download the correct binary for your platform / OS from https://github.com/timeplus-io/proton/releases
+
+2. Execute `chmod +x <proton-binary>` to make it executable if necessary. For example, `chmod +x proton-macos-m2`.
+
+3. Run `./proton install --prefix <your root proton folder>`. For example, in MacOS, if you like to just install everything on your local folder to try it out, run `./proton-macos-m2 install --prefix ./` and input password etc for the following prompts.
+
+4. Run `proton server --config etc/proton-server/config.yaml` to start up the Proton server. If Proton is installed in local folder not in system bin folder like `/usr/bin`, we need specify the relative paths like `./usr/bin/proton server --config ./etc/proton-server/config.yaml`.
+
+5. Run `proton client -u default --password <password>` to connect the Proton server if you have setup password in step 3 above, otherwise you can just run `proton client` shall work. Continuing the local install example, user can run `./usr/bin/proton client -u default --password <password>` if setting a password, otherwise run `./usr/bin/proton client`
