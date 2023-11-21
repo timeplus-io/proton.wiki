@@ -1,3 +1,9 @@
+# One line installer (TL;DR)
+```shell
+curl -sSf https://raw.githubusercontent.com/timeplus-io/proton/develop/install.sh | sh
+```
+
+# HOWTO Steps 
 Please follow these steps to install a single binary Proton on your bare metal.
 
 (Note: Installation is not a must. If you only wanna play proton, [download binary](https://github.com/timeplus-io/proton/releases) and directly start the server. **The data will be stored in the current path**. no `sudo` requirement. simply `proton server start` and `proton client` in another terminal to connect. Use `CTRL+C` to terminate the server. Check out our [docs](https://docs.timeplus.com/) for more fun).
