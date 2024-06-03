@@ -44,9 +44,9 @@ The main entrance of smoke tests, it will scan all the folders specified in **_-
 
 Install python dependencies, get the requirements.txt from tests/stream/helpers and run pip -r requirements.txt 
 
-Enter the test/stream/test_stream_smoke folder：
+Enter the test/stream folder：
 
-- start ci_runner in local mode： run `../python3 ci_runner.py --local --debug`, it will run all the test suites on the nativelog settings. Note that proton-server must be started locally before running ci_runner.py.
+- start ci_runner in local mode： run `python3 ./ci_runner.py --local --debug`, it will run all the test suites on the nativelog settings. Note that proton-server must be started locally before running ci_runner.py.
 
 ## 2. helpers
 The main lib proton smoke tests uses is rockets.py
